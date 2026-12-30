@@ -1,264 +1,301 @@
 
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* TEMA UTAMA */
+:root {
+    --orange: #ff791f;
+    --dark: #101010;
+    --cream: #f7f2eb;
 }
 
-body {
-    font-family: 'Poppins', sans-serif;
-    background: #090909;
-    color: white;
-}
-
-/* NAVBAR */
-
-.navbar {
-    height: 85px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #0b0b0b;
-    border-bottom: 1px solid #252525;
-    position: relative;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: white;
-}
-
-.logo span {
-    color: #ff791f;
-}
-
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #c5c5c5;
-    font-size: 12px;
-    font-weight: 500;
-    transition: .3s;
-}
-
-nav a:hover,
-nav a.active {
-    color: #ff791f;
-}
-
-/* HERO SECTION */
-
-.hero {
-    min-height: 650px;
-    height: calc(100vh - 85px);
-    position: relative;
-    display: flex;
-    align-items: center;
-
-    background-image: url('jasuke.jpg');
-    background-size: cover;
-    background-position: center;
-    overflow: hidden;
-}
-
-/* LAPISAN GELAP */
-
-.overlay {
-    position: absolute;
-    inset: 0;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0,0,0,0.96) 0%,
-            rgba(0,0,0,0.85) 38%,
-            rgba(0,0,0,0.35) 100%
-        );
-}
-
-/* KONTEN */
-
-.content {
-    position: relative;
-    z-index: 2;
-    max-width: 650px;
-    margin-left: 10%;
-    padding: 50px 0;
-}
-
-.subtitle {
-    color: #ff791f;
+/* LABEL */
+.eyebrow {
+    color: var(--orange);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 4px;
-    margin-bottom: 22px;
-}
-
-h1 {
-    font-size: clamp(43px, 6vw, 76px);
-    line-height: 1.12;
-    font-weight: 800;
-    letter-spacing: -2px;
-}
-
-h1 span {
-    color: #ff791f;
-}
-
-.line {
-    width: 75px;
-    height: 4px;
-    background: #ff791f;
-    margin: 25px 0;
-}
-
-h2 {
-    font-size: 19px;
-    font-weight: 600;
-    margin-bottom: 15px;
-}
-
-.description {
-    color: #d0d0d0;
-    font-size: 13px;
-    line-height: 2;
-    margin-bottom: 12px;
-    max-width: 550px;
 }
 
 /* TOMBOL */
-
-.button {
-    display: inline-flex;
-    align-items: center;
-    gap: 25px;
-    margin-top: 20px;
-    padding: 15px 25px;
-
-    background: #ff791f;
+.btn-orange {
+    display: inline-block;
+    background: var(--orange);
     color: #111;
-    text-decoration: none;
-
-    font-size: 12px;
+    padding: 15px 25px;
     font-weight: 800;
-    letter-spacing: 1px;
-
+    font-size: 12px;
+    text-decoration: none;
     transition: .3s;
 }
 
-.button:hover {
+.btn-orange:hover {
     background: white;
     transform: translateY(-4px);
 }
 
-.button span {
-    font-size: 18px;
+/* HERO PRODUK */
+.produk-hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,8,8,.94),
+            rgba(8,8,8,.55)
+        ),
+        url("https://awsimages.detik.net.id/community/media/visual/2023/01/02/20-jasuke-creamy-gurih-ada-di-sini-11.jpeg?q=90&w=700");
+    background-size: cover;
+    background-position: center;
 }
 
-/* TAGLINE */
+.produk-content,
+.about-content,
+.menu-hero-content {
+    max-width: 650px;
+}
 
-.tagline {
-    margin-top: 35px;
-    font-size: 14px;
+.produk-hero h1,
+.about-hero h1,
+.menu-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 70px);
     color: white;
-    font-weight: 500;
-    font-style: italic;
+    line-height: 1.15;
+    margin: 20px 0;
 }
 
-.tagline span {
-    color: #ff791f;
-    font-size: 30px;
-    margin-right: 8px;
+.produk-hero h1 span,
+.about-hero h1 span,
+.menu-hero h1 span {
+    color: var(--orange);
+    display: block;
 }
 
-/* TEKS SAMPING */
-
-.side-text {
-    position: absolute;
-    right: 35px;
-    top: 50%;
-    writing-mode: vertical-rl;
-    color: rgba(255,255,255,0.65);
-    font-size: 10px;
-    letter-spacing: 5px;
-    z-index: 2;
+.produk-hero p,
+.about-hero p,
+.menu-hero p {
+    color: #ddd;
+    line-height: 1.9;
+    margin-bottom: 25px;
 }
 
-/* NOMOR HALAMAN */
+/* FOTO PRODUK */
+.produk-highlight,
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    padding: 90px 9%;
+    background: #151515;
+}
 
-.number {
-    position: absolute;
-    bottom: 25px;
-    right: 8%;
-    color: #ff791f;
+.produk-photo img,
+.about-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.4);
+}
+
+.produk-description h2,
+.about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin: 18px 0;
+    color: white;
+}
+
+.produk-description p,
+.about-text p {
+    color: #aaa;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* HERO TENTANG */
+.about-hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,8,8,.95),
+            rgba(8,8,8,.62)
+        ),
+        url("https://awsimages.detik.net.id/community/media/visual/2023/01/02/20-jasuke-creamy-gurih-ada-di-sini-11.jpeg?q=90&w=700");
+    background-size: cover;
+    background-position: center;
+}
+
+/* HERO MENU */
+.menu-hero {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,8,8,.95),
+            rgba(8,8,8,.58)
+        ),
+        url("https://www.jagel.id/api/listimage/v/Jasuke-0-54961a9cc211184b.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* VARIAN MENU */
+.flavor-section {
+    background: #151515;
+    padding: 90px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2,
+.price-section h2 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 45px);
+    margin: 15px 0;
+}
+
+.section-heading h2 span,
+.price-section h2 span {
+    color: var(--orange);
+}
+
+.section-heading p {
+    color: #aaa;
+}
+
+.flavor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.flavor-card {
+    background: #202020;
+    overflow: hidden;
+    border: 1px solid #333;
+    transition: .3s;
+}
+
+.flavor-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--orange);
+}
+
+.flavor-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.flavor-info {
+    padding: 23px;
+}
+
+.flavor-info span {
+    color: var(--orange);
     font-size: 10px;
     letter-spacing: 2px;
-    z-index: 2;
 }
 
-/* RESPONSIVE HP */
+.flavor-info h3 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 12px 0;
+}
 
-@media (max-width: 768px) {
+.flavor-info p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
 
-    .navbar {
-        height: auto;
-        padding: 20px 6%;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 18px;
+/* HARGA */
+.price-section {
+    background: #101010;
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.price-card {
+    padding: 40px 25px;
+    background: #1d1d1d;
+    border: 1px solid #333;
+    color: white;
+}
+
+.price-card.featured {
+    border: 1px solid var(--orange);
+    background: #2b211a;
+}
+
+.price-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.price-card strong {
+    display: block;
+    color: var(--orange);
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+.price-card p {
+    color: #aaa;
+}
+
+.price-card span {
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 800px) {
+    .produk-highlight,
+    .about-intro {
+        grid-template-columns: 1fr;
     }
 
-    nav {
-        gap: 15px;
-        flex-wrap: wrap;
+    .flavor-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    nav a {
-        font-size: 10px;
+    .price-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .flavor-grid {
+        grid-template-columns: 1fr;
     }
 
-    .hero {
-        min-height: 720px;
-        height: auto;
-        background-position: 60% center;
-    }
-
-    .overlay {
-        background: rgba(0,0,0,0.78);
-    }
-
-    .content {
-        margin: 0;
-        padding: 65px 7%;
-    }
-
-    h1 {
-        font-size: 45px;
-    }
-
-    h2 {
-        font-size: 16px;
-    }
-
-    .description {
-        font-size: 12px;
-    }
-
-    .side-text {
-        display: none;
-    }
-
-    .number {
-        right: 7%;
-        bottom: 15px;
+    .produk-photo img,
+    .about-image img {
+        height: 280px;
     }
 }
